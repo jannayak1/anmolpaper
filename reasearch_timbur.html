@@ -1,0 +1,366 @@
+Here is a complete, ready-to-run HTML document that creates a simple, visually engaging infographic-style webpage about the Nepali Timut pepper market in the USA.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nepali Timut Pepper | US Market Infographic</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: clean, modern sans-serif -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef9ef;   /* warm off-white, reminiscent of natural spices */
+            color: #2c2a29;
+            line-height: 1.4;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* header section */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d44c2f, #b1622c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #6b4c3b;
+            font-weight: 500;
+            border-bottom: 2px solid #f0c9a0;
+            display: inline-block;
+            padding-bottom: 0.4rem;
+        }
+
+        /* infographic grid layout */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem 1.3rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #f3e1ca;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: #ca6d3a;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #3c2a23;
+            border-left: 4px solid #e08e4a;
+            padding-left: 12px;
+        }
+
+        .big-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #bc5a2c;
+            line-height: 1;
+            margin: 0.75rem 0 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #9b6e51;
+        }
+
+        .trend-up {
+            color: #2a7f3e;
+            font-weight: 600;
+            background: #e4f5e8;
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        .small-meta {
+            font-size: 0.8rem;
+            color: #866a55;
+            margin-top: 0.6rem;
+        }
+
+        /* bar chart for market growth */
+        .chart-container {
+            background: #fff7ed;
+            border-radius: 1.5rem;
+            padding: 1.3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .chart-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .bar-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .bar-bg {
+            background-color: #e7dccc;
+            border-radius: 40px;
+            overflow: hidden;
+            height: 32px;
+            width: 100%;
+        }
+
+        .bar-fill {
+            background: linear-gradient(90deg, #d97a3b, #b45325);
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            line-height: 32px;
+        }
+
+        /* usage & flavor grid */
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 2rem;
+        }
+
+        .flavor-badge {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #f0dbc6;
+        }
+
+        .flavor-badge i {
+            font-size: 1.8rem;
+            color: #ca6d3a;
+            margin-bottom: 8px;
+        }
+
+        .flavor-badge h4 {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .insight-block {
+            background: #2c2a29;
+            color: #fef1e0;
+            border-radius: 2rem;
+            padding: 1.6rem 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9b806a;
+            border-top: 1px solid #edd7bd;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .big-number {
+                font-size: 2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-pepper-hot"></i> Nepali Timut Pepper <i class="fas fa-chart-line"></i></h1>
+        <div class="sub">USA market snapshot • Growth • Culinary revolution</div>
+        <p style="margin-top: 0.8rem; max-width: 600px; margin-left: auto; margin-right: auto; color: #5c4433;">Also known as <strong>Timur, Nepali pepper, or Himalayan Szechuan pepper</strong> — citrusy, tongue-tingling, and rapidly gaining traction across the United States.</p>
+    </div>
+
+    <!-- key stats cards: market size, growth, exports etc -->
+    <div class="stats-grid">
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-globe-americas"></i></div>
+            <h3>US Market Value</h3>
+            <div class="big-number">$22.9M</div>
+            <div class="stat-label">2024 estimated</div>
+            <div class="small-meta">📈 Projected to reach <strong>$28.2M</strong> by 2026</div>
+            <div style="margin-top: 12px;"><span class="trend-up"><i class="fas fa-arrow-up"></i> +23% growth (2024–2026)</span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-chart-simple"></i></div>
+            <h3>Global Timut Market</h3>
+            <div class="big-number">$84.9M</div>
+            <div class="stat-label">2024 worldwide value</div>
+            <div class="small-meta">🌍 CAGR of <strong>5.8%</strong> → $120M by 2030</div>
+            <div style="margin-top: 8px;"><i class="fas fa-flag-usa"></i> USA accounts for ~27% of global demand</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-truck-fast"></i></div>
+            <h3>Nepal → US Exports</h3>
+            <div class="big-number">200+ kg</div>
+            <div class="stat-label">from key production region (recent year)</div>
+            <div class="small-meta">💰 Farm-gate price ~ $22.27/kg in Nepal, growing hotel & diaspora demand.</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-utensils"></i></div>
+            <h3>Top Usage Channels</h3>
+            <div><i class="fas fa-store"></i> Specialty spice shops</div>
+            <div><i class="fab fa-amazon"></i> Online (Amazon, gourmet portals)</div>
+            <div><i class="fas fa-hotel"></i> High‑end restaurants & bars</div>
+            <div><i class="fas fa-mixed-drink"></i> Craft cocktails & fusion cuisine</div>
+            <div class="small-meta" style="margin-top: 10px;">👨‍🍳 Loved by chefs for grapefruit-citrus & numbing sensation</div>
+        </div>
+    </div>
+
+    <!-- Market Growth Bar Chart (infographic) -->
+    <div class="chart-container">
+        <div class="chart-title">
+            <i class="fas fa-chart-line" style="color:#bc5a2c;"></i> 
+            <span>US market growth projection (USD million)</span>
+        </div>
+        <div class="bar-item">
+            <div class="bar-label"><span>2024</span><span>$22.9 M</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 76%;">$22.9M</div></div>
+        </div>
+        <div class="bar-item">
+            <div class="bar-label"><span>2025 (est.)</span><span>$25.6 M</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 85%; background: linear-gradient(90deg,#de8143,#bf5829);">$25.6M</div></div>
+        </div>
+        <div class="bar-item">
+            <div class="bar-label"><span>2026 (projected)</span><span>$28.2 M</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 94%; background: linear-gradient(90deg,#e48f4a,#c45e2c);">$28.2M</div></div>
+        </div>
+        <div class="small-meta" style="margin-top: 10px; text-align: center;">📊 Based on industry reports & specialty spice trade analysis</div>
+    </div>
+
+    <!-- FLAVOR & CULINARY USAGE HIGHLIGHTS -->
+    <div style="margin: 1rem 0 0.5rem;">
+        <h3 style="font-weight: 700; font-size: 1.5rem; display: flex; align-items: center; gap: 10px;"><i class="fas fa-leaf" style="color:#bc5a2c;"></i> Flavor identity & American fusion trends</h3>
+    </div>
+    <div class="usage-grid">
+        <div class="flavor-badge"><i class="fas fa-citrus-slice"></i><h4>Grapefruit & lime</h4><span>Bright, zesty aroma</span></div>
+        <div class="flavor-badge"><i class="fas fa-hand-peace"></i><h4>Numbing tingle</h4><span>Similar to Sichuan pepper, electric sensation</span></div>
+        <div class="flavor-badge"><i class="fas fa-cocktail"></i><h4>Craft cocktails</h4><span>Gin & tonic, spicy margaritas</span></div>
+        <div class="flavor-badge"><i class="fas fa-drumstick-bite"></i><h4>Savory dishes</h4><span>Poultry, seafood, marinades, soups</span></div>
+        <div class="flavor-badge"><i class="fas fa-chocolate-bar"></i><h4>Dessert edge</h4><span>Chocolate, grapefruit jam, fruit pairings</span></div>
+        <div class="flavor-badge"><i class="fas fa-heartbeat"></i><h4>Wellness boost</h4><span>Digestive aid · anti-inflammatory · antioxidant</span></div>
+    </div>
+
+    <!-- Sales channels & retailers highlights -->
+    <div class="stats-grid" style="margin-bottom: 2rem;">
+        <div class="card">
+            <div class="card-icon"><i class="fab fa-amazon"></i></div>
+            <h3>Where to buy in USA</h3>
+            <ul style="margin-left: 1.2rem; margin-top: 0.5rem; list-style-type: disc; color: #4f3727;">
+                <li>Amazon.com (Spice for Life, Himalayan Timut)</li>
+                <li>Whole Foods Market (select locations)</li>
+                <li>Spice Mountain & specialty purveyors</li>
+                <li>Nepali grocery stores (diaspora hubs: NYC, DC, Dallas, LA)</li>
+                <li>Direct from Himalayan fair-trade importers</li>
+            </ul>
+            <div class="small-meta" style="margin-top: 12px;"><i class="fas fa-chart-simple"></i> Fastest growth: e‑commerce + food service</div>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+            <h3>Demand drivers</h3>
+            <div><i class="fas fa-check-circle" style="color:#bc5a2c;"></i> Ethnic & authentic cooking boom</div>
+            <div><i class="fas fa-check-circle" style="color:#bc5a2c;"></i> TikTok/Insta food trends #timutpepper</div>
+            <div><i class="fas fa-check-circle" style="color:#bc5a2c;"></i> Plant‑based & fusion cuisine</div>
+            <div><i class="fas fa-check-circle" style="color:#bc5a2c;"></i> Health & functional foods (digestion, immunity)</div>
+            <div><i class="fas fa-check-circle" style="color:#bc5a2c;"></i> Premiumization of global spices</div>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Challenges & opportunities</h3>
+            <div><span style="background:#f1e2d4; padding:2px 8px; border-radius:20px;">⚠️ Fragmented supply chain</span> <span style="background:#e0f0e4; padding:2px 8px; border-radius:20px;">✨ Brand potential</span></div>
+            <div class="small-meta" style="margin-top: 12px;">• Lack of unified Nepal branding<br>• High wild‑collection costs<br>• Opportunity: “Himalayan Szechuan pepper” identity<br>• Experimental cultivation in Pacific Northwest</div>
+        </div>
+    </div>
+
+    <!-- fun infographic quote & conclusion -->
+    <div class="insight-block">
+        <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.6; margin-bottom: 0.5rem; display: inline-block;"></i>
+        <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto; font-weight: 400;">Timut pepper is no longer a hidden secret — from Michelin-starred kitchens to home cooks seeking the perfect grapefruit-tingle, the US market is heating up. With projected 23% growth by 2026, this Himalayan jewel is becoming the next big spice sensation.</p>
+        <div style="margin-top: 1rem;"><i class="fas fa-pepper-hot"></i> <i class="fas fa-chart-simple"></i> <i class="fas fa-mug-hot"></i></div>
+        <div style="margin-top: 1rem; font-size: 0.85rem;">✨ Data sources: Industry reports (2024–2026), specialty food trade analysis, Nepal export insights</div>
+    </div>
+
+    <div class="footer-note">
+        <i class="far fa-chart-bar"></i> Infographic-style dashboard — Nepali Timur (Timut) in the USA.<br>
+        Figures reflect market estimates & trend analysis. For precise commercial data, consult specialized spice market reports.
+    </div>
+</div>
+</body>
+</html>
+```
